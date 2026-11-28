@@ -1,600 +1,568 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Kiratikorn Donkaweesin Portfolio</title>
+<title>ของขวัญปลอบใจน้ำชา</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;600;700&family=Silkscreen&display=swap">
 <style>
-/* Layout: a black animated intro gate opens onto an Apple-Store style canvas: sticky glass nav, three views (About, Projects, Skills), large rounded tiles and a bottom sheet for project detail. */
+/* Layout: one phone-sized retro OS "window" floating over a bubblegum sky; scenes swap inside it */
 :root{
-  --bg:#f5f5f7;
-  --surface:#ffffff;
-  --surface-2:#ececf1;
-  --fg:#1d1d1f;
-  --fg-2:#6e6e73;
-  --line:rgba(0,0,0,.1);
-  --accent:#0071e3;
-  --accent-fg:#ffffff;
-  --glass:rgba(245,245,247,.78);
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.07);
-  --scrim:rgba(0,0,0,.45);
-  --gate-bg:#000000;
-  --gate-fg:#f5f5f7;
-  --gate-fg-2:#a1a1a6;
-  --gate-accent:#0a84ff;
-  --font:"Inter","Noto Sans Thai",-apple-system,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;
-  --track:-.03em;
-  --r-lg:28px;
-  --r-md:18px;
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --bubble:#ff8fcf;      /* bubblegum pink */
+  --bubble-deep:#e0429f;
+  --baby:#9ee3ff;        /* baby blue */
+  --lilac:#c9b6ff;
+  --butter:#fff5a8;
+  --ink:#4a1f5c;         /* plum ink */
+  --paper:#fff6fc;
+  --chrome-1:#ffffff; --chrome-2:#d9dcef; --chrome-3:#a9aecb;
+  --f-display:"Itim","Mali",system-ui,sans-serif;
+  --f-body:"Mali","Itim",system-ui,sans-serif;
+  --f-pixel:"Silkscreen","Courier New",monospace;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#000000;--surface:#1c1c1e;--surface-2:#2c2c2e;--fg:#f5f5f7;--fg-2:#a1a1a6;
-    --line:rgba(255,255,255,.14);--accent:#2997ff;--accent-fg:#000000;--glass:rgba(22,22,23,.72);
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#000000;--surface:#1c1c1e;--surface-2:#2c2c2e;--fg:#f5f5f7;--fg-2:#a1a1a6;
-  --line:rgba(255,255,255,.14);--accent:#2997ff;--accent-fg:#000000;--glass:rgba(22,22,23,.72);
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);
-  color-scheme:dark;
-}
-html:lang(th){--track:0em}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+html,body{height:100%}
 body{
-  margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;overflow-wrap:break-word;
+  background:
+    radial-gradient(circle at 20% 10%, #ffe0f3 0 18%, transparent 40%),
+    radial-gradient(circle at 85% 80%, #dff6ff 0 15%, transparent 40%),
+    linear-gradient(160deg,#ffc6ea 0%,#e6d7ff 50%,#c4efff 100%);
+  color:var(--ink);font-family:var(--f-body);font-size:16px;
+  overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px;
+  display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;-webkit-user-select:none;
 }
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--glass)}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{text-wrap:balance}
-.wrap{max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-
-/* ---------- Intro gate ---------- */
-.gate{
-  position:fixed;inset:0;z-index:50;background:var(--gate-bg);color:var(--gate-fg);display:grid;place-items:center;overflow:hidden;
-  padding:max(24px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
-  transition:opacity .9s ease,transform .9s cubic-bezier(.6,0,.2,1);
+/* checker floor */
+body::after{
+  content:"";position:fixed;left:-50%;right:-50%;bottom:-10%;height:45%;
+  background:
+    repeating-conic-gradient(rgba(255,255,255,.55) 0 25%, rgba(255,143,207,.25) 0 50%) 0 0/60px 60px;
+  transform:perspective(400px) rotateX(60deg);transform-origin:bottom;
+  animation:floor 3s linear infinite;z-index:0;pointer-events:none;
+  mask-image:linear-gradient(to top,#000 30%,transparent);
+  -webkit-mask-image:linear-gradient(to top,#000 30%,transparent);
 }
-.gate.leaving{opacity:0;transform:scale(1.07);pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 16s ease-in-out infinite alternate}
-.o1{width:60vmax;height:60vmax;left:-20vmax;top:-25vmax;background:#0a84ff}
-.o2{width:48vmax;height:48vmax;right:-18vmax;bottom:-22vmax;background:#30d5c8;animation-duration:20s;animation-delay:-4s}
-.o3{width:30vmax;height:30vmax;left:40%;top:55%;background:#ff9f0a;opacity:.22;animation-duration:24s;animation-delay:-9s}
-@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
-.gate-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;max-width:1000px}
-.gate-eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gate-fg-2);animation:fade 1s ease .1s both}
-.gate h1{font-size:clamp(2.1rem,8.6vw,6.4rem);line-height:1.04;letter-spacing:-.04em;font-weight:700}
-.w{
-  display:inline-block;animation:rise 1.1s var(--ease) both;animation-delay:calc(var(--i) * .2s + .25s);
-  background:linear-gradient(180deg,#ffffff 25%,#8e8e93);-webkit-background-clip:text;background-clip:text;color:transparent;
+@keyframes floor{to{background-position:0 60px}}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.bub{position:absolute;bottom:-80px;border-radius:50%;
+  background:radial-gradient(circle at 30% 28%,#fff 0 12%,rgba(255,255,255,.35) 22%,rgba(255,180,230,.25) 60%,rgba(158,227,255,.45) 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);
+  animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--dx),-120vh)}}
+.star{position:absolute;color:#fff;font-family:var(--f-pixel);text-shadow:0 0 6px var(--bubble);animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1.2) rotate(45deg);opacity:1}}
+
+/* ---------- window ---------- */
+.win{
+  position:relative;z-index:2;width:min(420px,100%);
+  max-height:calc(100% - 8px);
+  background:var(--paper);
+  border:3px solid var(--ink);border-radius:22px;
+  box-shadow:8px 8px 0 var(--ink), 0 0 0 6px rgba(255,255,255,.6);
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:pop .6s cubic-bezier(.3,1.6,.5,1) both, bob 4s ease-in-out .6s infinite;
 }
-.w.hl{background-image:linear-gradient(90deg,#64d2ff,#0a84ff,#30d5c8,#64d2ff);background-size:250% 100%;animation:rise 1.1s var(--ease) both,sheen 7s linear 1.6s infinite;animation-delay:calc(var(--i) * .2s + .25s),0s}
-@keyframes rise{from{opacity:0;transform:translateY(34px);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes sheen{to{background-position:-250% 0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.gate-th{font-size:clamp(1.15rem,3.2vw,1.7rem);line-height:1.5;color:var(--gate-fg-2);animation:fade 1.2s ease 1.15s both}
-.cta{
-  display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;background:var(--gate-accent);color:#fff;font-weight:600;font-size:1.05rem;
-  animation:rise 1s var(--ease) 1.6s both;transition:transform .25s var(--ease),background .25s;
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(.6deg)}}
+.win.shake{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,2px) rotate(-1deg)}50%{transform:translate(3px,-2px) rotate(1deg)}75%{transform:translate(-2px,-3px) rotate(0)}100%{transform:translate(2px,3px) rotate(-1deg)}}
+
+.titlebar{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:linear-gradient(180deg,#ffb3de,var(--bubble) 55%,#ff6fbf);
+  border-bottom:3px solid var(--ink);color:#fff;
+  font-family:var(--f-pixel);font-size:12px;letter-spacing:.06em;text-shadow:1px 1px 0 var(--ink);
 }
-.cta:hover{transform:scale(1.04);background:#2f95ff}
-.cta:active{transform:scale(.98)}
-.gate :focus-visible{outline-color:#fff}
-.cta svg{transition:transform .25s var(--ease)}
-.cta:hover svg{transform:translateX(4px)}
+.titlebar .ico{animation:spin 3s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.titlebar .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btn{width:20px;height:20px;border:2px solid var(--ink);border-radius:6px;
+  background:linear-gradient(180deg,var(--chrome-1),var(--chrome-2));color:var(--ink);
+  display:grid;place-items:center;font-size:11px;line-height:1;text-shadow:none}
 
-/* ---------- Nav ---------- */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;height:54px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.98rem;letter-spacing:var(--track);white-space:nowrap}
-.mono{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:.8rem;font-weight:700}
-.menu{display:flex;gap:2px;min-width:0}
-.nav-btn{padding:7px 14px;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--fg-2);transition:background .25s,color .25s;white-space:nowrap}
-.nav-btn:hover{color:var(--fg)}
-.nav-btn[aria-current="page"]{background:var(--fg);color:var(--bg)}
-.lang{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--fg-2)}
-.lang:hover{color:var(--fg)}
-.brand-text{display:none}
-@media (min-width:560px){.brand-text{display:inline}.nav-btn{padding:7px 18px}}
-@media (max-width:380px){.nav-btn{padding:7px 9px;font-size:.84rem}.lang{padding:6px 9px}}
+.marquee{border-bottom:2px dashed var(--bubble);background:var(--butter);overflow:hidden;white-space:nowrap;font-family:var(--f-pixel);font-size:11px;padding:4px 0}
+.marquee span{display:inline-block;padding-left:100%;animation:mq 12s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
 
-/* ---------- Views ---------- */
-.view{padding-block:clamp(36px,7vw,80px) clamp(56px,9vw,110px)}
-.view.enter{animation:viewIn .7s var(--ease) both}
-@keyframes viewIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.eyebrow{font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:12px}
-.hero h1{font-size:clamp(2rem,6.2vw,4.1rem);line-height:1.1;letter-spacing:var(--track);font-weight:700;max-width:18ch}
-html:lang(th) .hero h1{line-height:1.3;max-width:22ch}
-.hero .sub{margin-top:18px;max-width:46ch;font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--fg-2);line-height:1.5}
-html:lang(th) .hero .sub{line-height:1.7}
-.hero{margin-bottom:clamp(28px,5vw,52px)}
+.body{position:relative;padding:22px 20px 24px;overflow:hidden auto;flex:1;min-height:340px}
+.scene{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;animation:sceneIn .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes sceneIn{from{transform:translateY(30px) scale(.9);opacity:0}}
 
-.card{background:var(--surface);border-radius:var(--r-lg);padding:clamp(22px,3.4vw,36px);min-width:0}
-.card h2{font-size:.82rem;font-weight:600;color:var(--fg-2);margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase}
-html:lang(th) .card h2{letter-spacing:0;text-transform:none;font-size:.92rem}
-.bento{display:grid;grid-template-columns:1fr;gap:14px}
-@media (min-width:760px){.bento{grid-template-columns:1fr 1fr}.span2{grid-column:1/-1}}
-.lead{font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.5;letter-spacing:var(--track);font-weight:500}
-html:lang(th) .lead{line-height:1.7}
-.big-name{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700;line-height:1.35}
-.en-name{margin-top:4px;font-size:1.1rem;color:var(--fg-2)}
-.nick{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:999px;background:var(--surface-2);font-size:.88rem;font-weight:500}
-.kv{display:grid;gap:14px}
-.kv dt{font-size:.82rem;color:var(--fg-2)}
-.kv dd{margin:2px 0 0;font-size:1.2rem;font-weight:600;line-height:1.45}
-.todo{display:inline-block;padding:3px 12px;border-radius:999px;border:1px dashed var(--line);color:var(--fg-2);font-size:.9rem;font-weight:500}
-.stats{display:flex;gap:28px;flex-wrap:wrap}
-.stat b{display:block;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.1;font-weight:700;letter-spacing:var(--track);font-variant-numeric:tabular-nums}
-.stat span{color:var(--fg-2);font-size:.95rem}
-.goal{background:linear-gradient(135deg,#0a3d91,#0a84ff 70%,#30d5c8);color:#fff}
-.goal h2{color:rgba(255,255,255,.75)}
-.goal p.lead{max-width:28ch}
-.goal .note{margin-top:12px;color:rgba(255,255,255,.82);font-size:1rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:7px 14px;border-radius:999px;background:var(--surface-2);font-size:.92rem;font-weight:500}
+h1{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.15;text-wrap:balance;
+  font-size:clamp(28px,8vw,36px);color:var(--bubble-deep);
+  text-shadow:2px 2px 0 #fff,4px 4px 0 var(--lilac)}
+h1 .wob{display:inline-block;animation:wob 1.2s ease-in-out infinite}
+@keyframes wob{50%{transform:translateY(-5px) rotate(-3deg)}}
+p{margin:0;line-height:1.6}
+.sub{font-size:15px;opacity:.85}
+.pixel{font-family:var(--f-pixel);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--bubble-deep)}
 
-/* ---------- Projects ---------- */
-.seg{display:inline-flex;max-width:100%;padding:4px;border-radius:999px;background:var(--surface-2);overflow-x:auto;margin-bottom:22px}
-.seg button{padding:8px 18px;border-radius:999px;font-size:.92rem;font-weight:500;color:var(--fg-2);white-space:nowrap;transition:background .25s,color .25s}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.grid{display:grid;grid-template-columns:1fr;gap:16px}
-@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid .tile:last-child:nth-child(odd){grid-column:1/-1}}
-.tile{position:relative;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-lg);overflow:hidden;min-width:0;transition:transform .5s var(--ease),box-shadow .5s}
-.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.tile-txt{padding:clamp(22px,3vw,32px) clamp(22px,3vw,32px) 20px}
-.tag{font-size:.8rem;font-weight:600;color:var(--fg-2);margin-bottom:8px}
-.tile h3{font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.2;letter-spacing:var(--track);font-weight:700}
-html:lang(th) .tile h3{line-height:1.35}
-.tile .sub-name{font-size:1.02rem;color:var(--fg-2);font-weight:500;margin-top:2px}
-.tile .sum{margin-top:10px;color:var(--fg-2);font-size:1.02rem;line-height:1.55}
-html:lang(th) .tile .sum{line-height:1.7}
-.art{position:relative;flex:1;min-height:210px;margin:0 12px 12px;border-radius:calc(var(--r-lg) - 10px);background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center;color:#fff;overflow:hidden}
-.art::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-18%;top:-34%;background:rgba(255,255,255,.14)}
-.art svg{position:relative;z-index:1;width:84px;height:84px;stroke-width:1.2;transition:transform .6s var(--ease)}
-.tile:hover .art svg{transform:scale(1.12) rotate(-4deg)}
-.plus{position:absolute;right:14px;bottom:14px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:#1d1d1f;font-size:1.5rem;line-height:1;font-weight:400}
-.open{position:absolute;inset:0;z-index:3;border-radius:var(--r-lg)}
-
-/* ---------- Skills ---------- */
-.skills{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
-@media (min-width:860px){.skills{grid-template-columns:290px minmax(0,1fr)}}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-@media (min-width:860px){.tabs{flex-direction:column;overflow:visible;position:sticky;top:calc(80px + env(safe-area-inset-top,0px))}}
-.tab{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-md);text-align:left;font-weight:600;font-size:.98rem;line-height:1.35;background:transparent;color:var(--fg-2);white-space:nowrap;transition:background .25s,color .25s}
-.tab .ti{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:var(--surface-2);color:var(--fg)}
-.tab .ti svg{width:20px;height:20px}
-.tab:hover{color:var(--fg)}
-.tab[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
-.tab[aria-selected="true"] .ti{background:var(--accent);color:var(--accent-fg)}
-.panel-k h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.25;letter-spacing:var(--track);text-transform:none;color:var(--fg);margin-bottom:8px}
-.panel-k .blurb{color:var(--fg-2);font-size:1.05rem;max-width:52ch;margin-bottom:22px}
-.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-bottom:26px}
-.skill{padding:16px 18px;border-radius:var(--r-md);background:var(--surface-2)}
-.skill b{display:block;font-size:1.02rem;line-height:1.4}
-.skill span{display:block;margin-top:4px;color:var(--fg-2);font-size:.9rem;line-height:1.5}
-.used h3{font-size:.85rem;font-weight:600;color:var(--fg-2);margin-bottom:10px}
-.used .chip{border:1px solid var(--line);background:transparent;transition:background .25s}
-.used .chip:hover{background:var(--surface-2)}
-
-/* ---------- Sheet ---------- */
-.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.sheet[hidden]{display:none}
-.scrim{position:absolute;inset:0;background:var(--scrim);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .3s ease both}
-.sheet-panel{
-  position:relative;width:100%;max-width:720px;max-height:92dvh;overflow-y:auto;background:var(--surface);color:var(--fg);
-  border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:env(safe-area-inset-bottom,0px);animation:sheetUp .5s var(--ease) both;overscroll-behavior:contain;
+/* glossy bubble buttons */
+.btn{
+  position:relative;font-family:var(--f-display);font-size:22px;color:var(--ink);
+  padding:12px 30px;border:3px solid var(--ink);border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,#fff 0%,var(--c,var(--baby)) 45%,var(--c2,#5fc8f0) 100%);
+  box-shadow:0 5px 0 var(--ink);transition:transform .12s, box-shadow .12s;
+  touch-action:manipulation;
 }
-@media (min-width:760px){.sheet{align-items:center;padding:24px}.sheet-panel{border-radius:var(--r-lg)}}
-@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.sheet-art{position:relative;height:clamp(150px,26vw,220px);display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;overflow:hidden}
-.sheet-art::after{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;right:-14%;top:-40%;background:rgba(255,255,255,.14)}
-.sheet-art svg{position:relative;z-index:1;width:92px;height:92px;stroke-width:1.1}
-.x{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
-.x svg{width:20px;height:20px;stroke-width:2}
-.sheet-body{padding:clamp(22px,4vw,36px)}
-.sheet-body h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;letter-spacing:var(--track);font-weight:700}
-html:lang(th) .sheet-body h2{line-height:1.35}
-.sheet-body .sub-name{color:var(--fg-2);font-weight:500;margin-top:2px}
-.sheet-body .desc{margin-top:16px;font-size:1.05rem;line-height:1.65}
-html:lang(th) .sheet-body .desc{line-height:1.8}
-.sheet-body h3{margin:26px 0 10px;font-size:.85rem;font-weight:600;color:var(--fg-2)}
-.hl-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.hl-list li{position:relative;padding-left:24px;line-height:1.6}
-html:lang(th) .hl-list li{line-height:1.75}
-.hl-list li::before{content:"";position:absolute;left:4px;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.btn::before{content:"";position:absolute;left:14%;right:14%;top:4px;height:38%;border-radius:999px;background:linear-gradient(#fff,rgba(255,255,255,0));opacity:.9;pointer-events:none}
+.btn:hover{transform:translateY(-2px) scale(1.04)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible{outline:3px dashed var(--bubble-deep);outline-offset:4px}
+.btn.pink{--c:var(--bubble);--c2:var(--bubble-deep);color:#fff;text-shadow:1px 1px 0 var(--ink)}
+.btn.lilac{--c:var(--lilac);--c2:#9d85f5}
+.btn.yes{animation:throb 1s ease-in-out infinite}
+@keyframes throb{50%{transform:scale(1.08)}}
+.btn.small{font-size:15px;padding:8px 18px}
 
-footer{padding-block:28px calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--fg-2);font-size:.88rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:70px;width:100%}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;background:#fff}
+
+.cd{width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 12%,var(--ink) 13% 15%,transparent 16%),
+    conic-gradient(#ffd1ee,#c4efff,#e3d4ff,#fff5a8,#ffd1ee);
+  border:3px solid var(--ink);animation:spin 2.5s linear infinite;box-shadow:0 0 0 4px #fff}
+
+/* runaway */
+#noBtn{z-index:5}
+#noBtn.loose{position:absolute;transition:left .25s cubic-bezier(.3,1.6,.5,1),top .25s cubic-bezier(.3,1.6,.5,1)}
+.taunt{font-family:var(--f-pixel);font-size:11px;min-height:16px;color:var(--bubble-deep)}
+
+/* transformation */
+.morph{position:absolute;z-index:6;display:grid;place-items:center;pointer-events:none}
+.morph .glow{width:30px;height:30px;border-radius:50%;background:radial-gradient(#fff,var(--butter) 40%,transparent 70%);animation:glow 1.4s ease-in forwards}
+@keyframes glow{0%{transform:scale(1)}70%{transform:scale(9);opacity:1}100%{transform:scale(14);opacity:0}}
+.must{
+  font-family:var(--f-display);font-size:clamp(34px,10vw,46px);line-height:1.1;
+  color:#fff;padding:10px 22px;border:3px solid var(--ink);border-radius:20px;cursor:pointer;
+  background:linear-gradient(135deg,var(--bubble),#ff5fb4 40%,var(--lilac));
+  text-shadow:2px 2px 0 var(--ink);box-shadow:0 6px 0 var(--ink),0 0 30px 6px rgba(255,143,207,.8);
+  animation:mustIn .7s cubic-bezier(.2,1.8,.4,1) both, mustPulse 1.1s ease-in-out .7s infinite;
+}
+@keyframes mustIn{0%{transform:scale(0) rotate(-180deg)}100%{transform:scale(1) rotate(-4deg)}}
+@keyframes mustPulse{50%{transform:scale(1.07) rotate(3deg)}}
+
+/* gift */
+.gift{position:relative;width:150px;height:150px;cursor:pointer;animation:giftWiggle 1s ease-in-out infinite}
+@keyframes giftWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-4deg)}}
+.gift .box{position:absolute;left:12px;right:12px;bottom:0;height:96px;background:var(--bubble);border:3px solid var(--ink);border-radius:10px;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 8px,transparent 8px 16px)}
+.gift .lid{position:absolute;left:4px;right:4px;top:30px;height:32px;background:var(--lilac);border:3px solid var(--ink);border-radius:10px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.gift .rib{position:absolute;left:50%;transform:translateX(-50%);width:20px;top:30px;bottom:0;background:var(--butter);border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.gift .bow{position:absolute;left:50%;top:4px;transform:translateX(-50%);font-size:34px;transition:transform .5s}
+.gift.open{animation:none}
+.gift.open .lid{transform:translateY(-80px) rotate(-25deg)}
+.gift.open .bow{transform:translate(-50%,-90px) rotate(30deg)}
+
+/* toy */
+.toy{width:100%;display:flex;flex-direction:column;align-items:center;gap:18px;
+  padding:20px 16px;border:3px solid var(--ink);border-radius:26px;
+  background:linear-gradient(180deg,#fff,#ffe6f5);box-shadow:inset 0 -6px 0 rgba(255,143,207,.35)}
+.rose{width:120px;height:120px;filter:drop-shadow(3px 3px 0 var(--ink));transition:transform .3s}
+.toy.on .rose{animation:roseBuzz .08s linear infinite}
+@keyframes roseBuzz{0%{transform:translate(-2px,1px) rotate(-3deg)}50%{transform:translate(2px,-1px) rotate(3deg)}100%{transform:translate(-1px,-2px) rotate(-1deg)}}
+.toy-name{font-family:var(--f-display);font-size:34px;color:var(--bubble-deep);text-shadow:2px 2px 0 #fff,3px 3px 0 var(--lilac)}
+
+.switch{position:relative;width:150px;height:68px;border:3px solid var(--ink);border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,var(--chrome-2),var(--chrome-1));box-shadow:inset 0 4px 0 rgba(0,0,0,.08),0 4px 0 var(--ink);transition:background .3s;padding:0}
+.switch:focus-visible{outline:3px dashed var(--bubble-deep);outline-offset:4px}
+.switch .knob{position:absolute;top:5px;left:6px;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);
+  background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--chrome-2) 50%,var(--chrome-3));
+  transition:left .35s cubic-bezier(.3,1.6,.5,1);display:grid;place-items:center;font-size:22px}
+.switch .lbl{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--f-pixel);font-size:14px}
+.switch .lbl.on{left:18px;color:#fff;opacity:0}
+.switch .lbl.off{right:18px;color:var(--ink)}
+.switch[aria-checked="true"]{background:linear-gradient(180deg,var(--bubble-deep),var(--bubble))}
+.switch[aria-checked="true"] .knob{left:86px}
+.switch[aria-checked="true"] .lbl.on{opacity:1}
+.switch[aria-checked="true"] .lbl.off{opacity:0}
+.status{font-family:var(--f-pixel);font-size:12px;letter-spacing:.06em}
+.meter{display:flex;gap:4px;height:22px;align-items:flex-end}
+.meter i{width:8px;background:var(--bubble);border:2px solid var(--ink);border-radius:3px;height:6px;transition:height .1s}
+.toy.on .meter i{animation:eq .4s ease-in-out infinite alternate}
+@keyframes eq{to{height:22px}}
+.note{font-size:12px;opacity:.7;max-width:32ch}
+
+/* CD player */
+.player{width:100%;display:flex;align-items:center;gap:16px;padding:14px 16px;border:3px solid var(--ink);border-radius:22px;
+  background:linear-gradient(135deg,#e9f9ff,#f3ecff 60%,#ffe6f5);box-shadow:0 5px 0 var(--ink);text-align:left}
+.deck{position:relative;flex:none;width:118px;height:118px}
+.disc{position:absolute;inset:0;border-radius:50%;border:3px solid var(--ink);
+  background:
+    radial-gradient(circle,transparent 0 17%,var(--ink) 17.5% 19%,rgba(255,255,255,.85) 19.5% 27%,transparent 27.5%),
+    repeating-radial-gradient(circle,rgba(255,255,255,0) 0 3px,rgba(255,255,255,.35) 3px 4px),
+    conic-gradient(from 20deg,#ffd1ee,#c4efff,#fff5a8,#e3d4ff,#b8ffe0,#ffd1ee,#c4efff,#e3d4ff,#ffd1ee);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.5);animation:spin 1.8s linear infinite;animation-play-state:paused}
+.disc::after{content:"";position:absolute;inset:8%;border-radius:50%;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.75) 45%,transparent 55%);mix-blend-mode:screen}
+.player.playing .disc{animation-play-state:running}
+.disc.beat{box-shadow:inset 0 0 0 6px rgba(255,255,255,.5),0 0 22px 8px rgba(255,95,180,.75)}
+.playbtn{position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--ink);cursor:pointer;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#fff 0 15%,var(--bubble) 55%,var(--bubble-deep));color:#fff;font-size:15px;display:grid;place-items:center;padding:0;text-shadow:1px 1px 0 var(--ink);box-shadow:0 3px 0 var(--ink)}
+.playbtn:active{transform:translate(-50%,-46%);box-shadow:0 1px 0 var(--ink)}
+.playbtn:focus-visible{outline:3px dashed var(--bubble-deep);outline-offset:3px}
+.arm{position:absolute;right:-10px;top:-8px;width:12px;height:70px;transform-origin:6px 6px;transform:rotate(-28deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1);z-index:3}
+.arm::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--chrome-2);border:3px solid var(--ink)}
+.arm::after{content:"";position:absolute;left:3px;top:8px;width:6px;height:58px;border-radius:4px;background:linear-gradient(90deg,var(--chrome-1),var(--chrome-3));border:2px solid var(--ink)}
+.player.playing .arm{transform:rotate(8deg)}
+.pinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ptitle{font-family:var(--f-display);font-size:20px;color:var(--bubble-deep);line-height:1.2}
+.bar{position:relative;height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;cursor:pointer}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(45deg,var(--bubble) 0 6px,#ffb3de 6px 12px)}
+.ptime{font-family:var(--f-pixel);font-size:11px;font-variant-numeric:tabular-nums;display:flex;justify-content:space-between}
+.combo{font-family:var(--f-pixel);font-size:10px;letter-spacing:.06em;color:var(--bubble-deep);min-height:14px}
+
+/* intro overlay */
+.overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(74,31,92,.35);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.overlay .win{width:min(360px,100%)}
+.overlay .body{min-height:0}
+.icons{display:flex;gap:18px;font-size:40px}
+.icons span{display:inline-block;animation:wob 1s ease-in-out infinite}
+.icons span:nth-child(2){animation-delay:.3s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
 </style>
 
-<div class="gate" id="gate">
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-  <div class="gate-in">
-    <p class="gate-eyebrow" lang="en">Portfolio 2026</p>
-    <h1 lang="en"><span class="w" style="--i:0">Kiratikorn</span> <span class="w" style="--i:1">Donkaweesin's</span> <span class="w hl" style="--i:2">Portfolio</span></h1>
-    <p class="gate-th" lang="th">กีรติกร ดลกวีศิลป์</p>
-    <button class="cta" id="enter" type="button"><span id="enterLabel">เข้าสู่พอร์ตโฟลิโอ</span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </button>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="win" id="win">
+  <div class="titlebar">
+    <span class="ico">✿</span><span class="t">namcha_cheer_up.exe</span>
+    <span class="tb-btn" aria-hidden="true">_</span><span class="tb-btn" aria-hidden="true">♡</span><span class="tb-btn" aria-hidden="true">×</span>
+  </div>
+  <div class="marquee" aria-hidden="true"><span>★ ไม่เป็นไรนะ ★ เก่งที่สุดแล้ว ★ hug.exe loading ★ ☁ พักก่อนได้ ☁ ✿ ส่งพลังบวกให้ 9999% ✿ ♡ ♡ ♡</span></div>
+  <div class="body" id="stage"></div>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="win" role="dialog" aria-labelledby="introTitle">
+    <div class="titlebar"><span class="ico">✦</span><span class="t">system_alert.wav</span><span class="tb-btn" aria-hidden="true">×</span></div>
+    <div class="body">
+      <div class="scene">
+        <div class="icons" aria-hidden="true"><span>🔊</span><span>📳</span></div>
+        <h1 id="introTitle">เปิดเสียง<br>และระบบสั่นด้วยนะ!</h1>
+        <p class="sub">จะได้สนุกเต็มที่ เปิดเสียงโทรศัพท์ไว้ แล้วกดปุ่มข้างล่างเลย</p>
+        <button class="btn pink" id="startBtn">เปิดแล้ว ไปกันเลย ✧</button>
+        <p class="pixel">press start ♡</p>
+      </div>
+    </div>
   </div>
 </div>
 
-<div id="app" inert>
-  <header class="nav">
-    <div class="wrap">
-      <div class="brand"><span class="mono" aria-hidden="true">K</span><span class="brand-text">Kiratikorn D.</span></div>
-      <nav class="menu" id="menu" aria-label="Main"></nav>
-      <button class="lang" id="lang" type="button"></button>
-    </div>
-  </header>
-  <main>
-    <section class="view" id="view-about"></section>
-    <section class="view" id="view-projects" hidden></section>
-    <section class="view" id="view-skills" hidden></section>
-  </main>
-  <footer><div class="wrap"><span id="foot1"></span><span>กีรติกร ดลกวีศิลป์ · Kiratikorn Donkaweesin</span></div></footer>
-</div>
-
-<div class="sheet" id="sheet" hidden>
-  <div class="scrim" data-close></div>
-  <div class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"></div>
-</div>
-
 <script>
-(function(){
-  /* Fill these in to complete the About page. Empty values show a dashed placeholder. */
-  var CONFIG={school:'',year:'',hometown:''};
+(()=>{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage');
+const win = document.getElementById('win');
 
-  var lang='th';
-  try{var saved=localStorage.getItem('kd-lang');if(saved==='en'||saved==='th')lang=saved;}catch(e){}
-  var view='about',filter='all',skillIdx=0,lastFocus=null;
-
-  function t(o){return o[lang];}
-  var $=function(s){return document.querySelector(s);};
-
-  var IC={
-    cane:'<path d="M17 4h-3.5A3.5 3.5 0 0 0 10 7.5V21"/><path d="M4.5 8.5c1.2-1.2 2.8-1.2 4 0M2.5 5.5c2.2-2.4 5.8-2.4 8 0"/>',
-    leaf:'<path d="M5 19c0-8.5 5-14 14-14 0 9-5.5 14-14 14z"/><path d="M5 19l9-9"/>',
-    rescue:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
-    turbine:'<path d="M12 12v10M12 12L11 3M12 12l8 4M12 12l-8 4"/><circle cx="12" cy="12" r="1.6"/>',
-    compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
-    box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
-    term:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/>',
-    marker:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3v3H8zM14 8h2M13 13h3v3M8 14h3"/>',
-    chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-    code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
-    pad:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/>',
-    pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
-    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
-    x:'<path d="M6 6l12 12M18 6L6 18"/>'
-  };
-  function ico(n,s){s=s||24;return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';}
-
-  var S={
-    enter:{th:'เข้าสู่พอร์ตโฟลิโอ',en:'Enter portfolio'},
-    nav:{about:{th:'เกี่ยวกับ',en:'About'},projects:{th:'ผลงาน',en:'Projects'},skills:{th:'ทักษะ',en:'Skills'}},
-    langBtn:{th:'EN',en:'ไทย'},
-    foot:{th:'พอร์ตโฟลิโอ 2026',en:'Portfolio 2026'},
-    close:{th:'ปิด',en:'Close'},
-    open:{th:'ดูรายละเอียด',en:'View details'},
-    hl:{th:'ไฮไลต์',en:'Highlights'},
-    stack:{th:'เทคโนโลยีที่ใช้',en:'Built with'},
-    addInfo:{th:'เพิ่มข้อมูล',en:'Add info'}
-  };
-
-  var P=[
-    {id:'smartcane',cat:'hardware',icon:'cane',g:['#1f6fff','#27c6b8'],
-      tag:{th:'ฮาร์ดแวร์ · เทคโนโลยีช่วยเหลือ',en:'Hardware · Assistive tech'},
-      name:{th:'Smart Cane',en:'Smart Cane'},sub:{th:'ไม้เท้าอัจฉริยะ',en:'Smart cane for visually impaired users'},
-      sum:{th:'ไม้เท้าที่เตือนสิ่งกีดขวางให้ผู้พิการทางสายตาด้วยแรงสั่นและเสียง',en:'A cane that warns visually impaired users about obstacles with vibration and sound.'},
-      desc:{th:'เฟิร์มแวร์บน ESP32 อ่านเซนเซอร์อัลตราโซนิก 3 ตัว ได้แก่ เหนือศีรษะ ด้านหน้า และพื้น ติดที่ความสูงราว 60–70 ซม. ของไม้เท้าสูงประมาณ 110 ซม. ที่พับเก็บได้ ระบบเตือนสิ่งกีดขวางภายในระยะประมาณ 200 ซม.',en:'ESP32 firmware reads three ultrasonic sensors (overhead, front and floor) mounted about 60–70 cm up a foldable cane that stands roughly 110 cm tall. It warns about obstacles within about 200 cm.'},
-      hi:{th:['จังหวะการสั่นถี่ขึ้นเมื่อสิ่งกีดขวางเข้าใกล้','โทนเสียงสูงสำหรับระดับศีรษะ โทนต่ำสำหรับสิ่งกีดขวางทั่วไป','3 โหมด: เสียงพูด, สั่นพร้อมโทนเสียง, สั่นอย่างเดียว','ตรวจจับการล้มแบบ 2 ขั้นตอน และวางแผนส่ง SMS พร้อมพิกัด GPS เมื่อกด SOS'],
-          en:['Vibration pulses speed up as an obstacle gets closer','Higher tone for head level, lower tone for ground obstacles','Three modes: voice, vibration with tone, vibration only','Two-step fall detection, with SMS and GPS location planned for SOS']},
-      stack:['ESP32','LILYGO T-Call A7670E','Ultrasonic ×3','MPU6050','DRV2605L','PCM5102A (I2S)','Arduino C++']},
-    {id:'growberry',cat:'hardware',icon:'leaf',g:['#d7263d','#ff7b8e'],
-      tag:{th:'ฮาร์ดแวร์ · เกษตรอัจฉริยะ',en:'Hardware · Smart agriculture'},
-      name:{th:'Grow Berry',en:'Grow Berry'},sub:{th:'',en:''},
-      sum:{th:'ระบบ AI/IoT ช่วยเตรียมดินปลูกสตรอว์เบอร์รี',en:'An AI/IoT system that helps prepare soil for growing strawberries.'},
-      desc:{th:'โครงงานสำหรับงานสัปดาห์วิทยาศาสตร์ ใช้ micro:bit v2 ร่วมกับบอร์ดขยาย iot:bit ควบคุมรีเลย์ของปั๊มน้ำ พัดลม และปั๊มปุ๋ย พร้อมแถบไฟ WS2812B 192 ดวงสำหรับแสดงสถานะ และเซนเซอร์อุณหภูมิความชื้น DHT22',en:'A project for a school science week. A micro:bit v2 with an iot:bit board switches relays for the water pump, fan and fertilizer pump, with a 192-LED WS2812B strip for status and a DHT22 temperature and humidity sensor.'},
-      hi:{th:['ควบคุมรีเลย์ 3 ช่อง: น้ำ พัดลม และปุ๋ย','แสดงสถานะด้วยแถบไฟ LED 192 ดวง','เขียนเอกสารโครงงานภาษาไทยเชิงวิชาการ ตั้งแต่สมมติฐานถึงแผนงาน'],
-          en:['Three relay channels: water, fan and fertilizer','Status display on a 192-LED strip','Wrote the Thai academic project paper, from hypothesis to work plan']},
-      stack:['micro:bit v2','iot:bit','Relay','WS2812B','DHT22']},
-    {id:'rescuerush',cat:'game',icon:'rescue',g:['#ff8a00','#ffc93c'],
-      tag:{th:'เกม · NSC 2026',en:'Game · NSC 2026'},
-      name:{th:'Rescue Rush!',en:'Rescue Rush!'},sub:{th:'ภารกิจเร่งด่วนกู้ภัย',en:'Emergency rescue simulator'},
-      sum:{th:'เกมจำลองการกู้ภัยฉุกเฉินแบบ 3 มิติ',en:'A 3D emergency rescue simulation game.'},
-      desc:{th:'โครงการเกมสำหรับ NSC 2026 พัฒนาด้วย Unity และ C# ปรับข้อเสนอโครงการหลายรอบตามเกณฑ์คะแนนใน GUIDEBook และวางแผนงานด้วย Gantt chart ภาษาไทยช่วงเดือนพฤษภาคมถึงกรกฎาคม',en:'A game project for NSC 2026, built with Unity and C#. The proposal was revised several times against the GUIDEBook scoring criteria, with a Thai Gantt chart covering May to July.'},
-      hi:{th:['เกมจำลองสถานการณ์กู้ภัยแบบ 3 มิติ','ประเมินและปรับข้อเสนอตามเกณฑ์คะแนนของการแข่งขัน','แผนงาน Gantt chart แยกสีตามเฟส'],
-          en:['3D rescue scenario simulator','Proposal checked and revised against the competition rubric','Phase-coded Gantt chart roadmap']},
-      stack:['Unity','C#','Gantt planning']},
-    {id:'kidwind',cat:'hardware',icon:'turbine',g:['#0a84ff','#64d2ff'],
-      tag:{th:'วิศวกรรม · การแข่งขัน',en:'Engineering · Competition'},
-      name:{th:'KidWind Blade Lab',en:'KidWind Blade Lab'},sub:{th:'KidWind Thailand',en:'KidWind Thailand'},
-      sum:{th:'เครื่องมือออกแบบใบพัดและจำลองกำลังไฟฟ้าสำหรับกังหันลม',en:'A blade design and power simulation tool for a wind turbine competition.'},
-      desc:{th:'เข้าแข่งขันกังหันลมผลิตไฟฟ้า KidWind Thailand ได้กำลังไฟประมาณ 900+ mW ในรอบแรก จึงสร้างเครื่องมือออกแบบใบพัดด้วย React และ Three.js พร้อมส่งออกไฟล์ STL และจำลองกำลังจากเส้นโค้งสเปกของเครื่องกำเนิดไฟฟ้าจริง',en:'In KidWind Thailand the turbine reached about 900+ mW in round one. To improve it, I built a blade designer in React and Three.js with STL export and a power simulation based on real generator spec curves.'},
-      hi:{th:['เลือกแอร์ฟอยล์ E387, SG6043 และ SD7037 สำหรับเรย์โนลด์สต่ำ','แก้ปัญหาเฟืองตรงพิมพ์ 3 มิติที่สั่น','คำนวณฟิสิกส์อุโมงค์ลมแบบดูดด้วยสายพาน GT2','วิเคราะห์ช่องว่างระหว่างค่าทฤษฎีกับค่าที่วัดได้'],
-          en:['Compared E387, SG6043 and SD7037 airfoils for low Reynolds numbers','Fixed wobble in a 3D-printed spur gear','Worked out the physics of a suction wind tunnel with a GT2 belt','Analyzed the gap between theory and measured output']},
-      stack:['React','Three.js','STL export','3D printing','Aerodynamics']},
-    {id:'dreamway',cat:'software',icon:'compass',g:['#5856d6','#ff7fb0'],
-      tag:{th:'ซอฟต์แวร์ · การศึกษา',en:'Software · Education'},
-      name:{th:'Dreamway',en:'Dreamway'},sub:{th:'ระบบแนะแนวอาชีพ',en:'Career guidance system'},
-      sum:{th:'ระบบแนะแนวอาชีพด้วย Big Five และ RIASEC สำหรับครูและนักเรียนไทย',en:'A career guidance system using Big Five and RIASEC for Thai teachers and students.'},
-      desc:{th:'ระบบ PHP ที่ต่อยอดเพิ่มการแก้ไขด้านความปลอดภัย ออกแบบหน้าผลลัพธ์ใหม่ด้วย CSS และสร้างระบบจัดกลุ่มอาชีพจากรหัส O*NET SOC เป็น 15 สายอาชีพของไทย',en:'A PHP system I extended with security fixes, a CSS redesign of the result page, and a classifier that maps O*NET SOC codes into 15 Thai career domains.'},
-      hi:{th:['แบบทดสอบ Big Five (IPIP-NEO-60) ภาษาไทยในฐานข้อมูล','คะแนนความเหมาะสมถ่วงน้ำหนัก: ความสนใจ 35% ทักษะ 30% บุคลิก 20% ค่านิยม 15%','จับคู่ความสนใจ RIASEC กับอาชีพจาก O*NET'],
-          en:['Thai Big Five (IPIP-NEO-60) question set in the database','Weighted fit score: interests 35%, skills 30%, traits 20%, values 15%','RIASEC interest matching against O*NET occupations']},
-      stack:['PHP','SQL','CSS','O*NET','Big Five','RIASEC']},
-    {id:'parcelpanic',cat:'game',icon:'box',g:['#a98467','#f2c27b'],
-      tag:{th:'เกม · Roblox',en:'Game · Roblox'},
-      name:{th:'Parcel Panic',en:'Parcel Panic'},sub:{th:'Co-op Delivery Company',en:'Co-op Delivery Company'},
-      sum:{th:'เกมสหกรณ์ส่งพัสดุแนวตลกฟิสิกส์บน Roblox',en:'A co-op parcel delivery game with physics comedy on Roblox.'},
-      desc:{th:'แผนผลิตเกม co-op simulation แนวตลกฟิสิกส์และ tycoon เบา ๆ สำหรับทีมนักพัฒนา 2 คน เน้นมือถือเป็นหลัก วางแผน 10 เฟสจนถึงเปิดตัว และเตรียมฉากล็อบบี้ธีมออฟฟิศใน Roblox Studio',en:'A production plan for a co-op simulation with physics comedy and light tycoon elements, for two developers and mobile first. It runs through ten phases to launch, with an office-themed lobby prepared in Roblox Studio.'},
-      hi:{th:['วางแผนการผลิตเป็นเฟสสำหรับทีม 2 คน','ฉากล็อบบี้ธีมออฟฟิศใน Roblox Studio','เอกสารแผนภาษาไทยจัดเป็น PDF มีหน้าปกและสารบัญ'],
-          en:['Phased production plan for a two-person team','Office-themed lobby scene in Roblox Studio','Thai plan document laid out as a PDF with cover and contents']},
-      stack:['Roblox Studio','Luau','Production planning']},
-    {id:'toi',cat:'software',icon:'term',g:['#0f2027','#2c7a8a'],
-      tag:{th:'ซอฟต์แวร์ · โปรแกรมมิ่งแข่งขัน',en:'Software · Competitive programming'},
-      name:{th:'TOI Online Judge',en:'TOI Online Judge'},sub:{th:'',en:''},
-      sum:{th:'เว็บตรวจโค้ดสไตล์ TOI รองรับ Python และ C++',en:'A TOI-style web judge that runs Python and C++.'},
-      desc:{th:'เว็บคอมไพเลอร์และระบบตรวจโค้ดสำหรับฝึกโจทย์แบบ Thai Olympiad in Informatics ทดสอบด้วยโจทย์ "Black Friday" ที่ให้นับช่วงย่อยซึ่งผลรวมหารด้วย k ลงตัว เมื่อ n มากถึง 2×10⁵ ภายใน 2 วินาที',en:'A web compiler and judge for practicing Thai Olympiad in Informatics style problems. It was tried on "Black Friday": count subarrays whose sum is divisible by k, with n up to 2×10⁵ in 2 seconds.'},
-      hi:{th:['รองรับ Python และ C++','จำลองข้อจำกัดเวลาแบบข้อสอบ TOI','ใช้ฝึกอัลกอริทึมประเภทผลรวมสะสมและเศษจากการหาร'],
-          en:['Runs Python and C++','Models TOI-style time limits','Used to practice prefix sums and remainder counting']},
-      stack:['Python','C++','Web judge']},
-    {id:'aruco',cat:'hardware',icon:'marker',g:['#00a86b','#b6e36a'],
-      tag:{th:'ฮาร์ดแวร์ · หุ่นยนต์',en:'Hardware · Robotics'},
-      name:{th:'ArUco Tracker',en:'ArUco Tracker'},sub:{th:'Arduino Uno Q',en:'Arduino Uno Q'},
-      sum:{th:'ส่วนเสริมติดตามมาร์กเกอร์ ArUco พร้อมกล้องสดบนเว็บ',en:'An add-on that tracks ArUco markers with a live camera view on the web.'},
-      desc:{th:'aruco_addon.py เพิ่ม API endpoint และแท็บแสดงภาพกล้องสดเข้ากับเว็บ UI ของระบบหุ่นยนต์ที่สร้างบน Bricks Web UI บน Arduino Uno Q โดยไม่ต้องแก้ไฟล์ main.py เดิม',en:'aruco_addon.py injects new API endpoints and a live camera tab into the web UI of a robotics system built on Bricks Web UI on the Arduino Uno Q, without touching the original main.py.'},
-      hi:{th:['เพิ่มความสามารถโดยไม่แก้โค้ดเดิม','แท็บกล้องสดในหน้าเว็บ','API สำหรับอ่านตำแหน่งมาร์กเกอร์'],
-          en:['Extends the system without changing the original code','Live camera tab in the web UI','API endpoints for marker positions']},
-      stack:['Python','HTML','Arduino Uno Q','Bricks Web UI']}
-  ];
-
-  var K=[
-    {id:'hw',icon:'chip',name:{th:'ฮาร์ดแวร์และ IoT',en:'Hardware & IoT'},
-      blurb:{th:'ต่อวงจร เขียนเฟิร์มแวร์ และเชื่อมเซนเซอร์เข้ากับการควบคุมจริง',en:'Wiring circuits, writing firmware and tying sensors to real controls.'},
-      items:[
-        {n:'ESP32 / Arduino',d:{th:'เฟิร์มแวร์ I2C, I2S ปุ่มกด และโมเด็ม',en:'Firmware with I2C, I2S, buttons and modem'}},
-        {n:'micro:bit + iot:bit',d:{th:'ควบคุมรีเลย์และแถบ LED',en:'Relay and LED strip control'}},
-        {n:'Sensors',d:{th:'อัลตราโซนิก, MPU6050, DHT22',en:'Ultrasonic, MPU6050, DHT22'}},
-        {n:'Haptics & Audio',d:{th:'DRV2605L, PCM5102A และไฟล์เสียง WAV',en:'DRV2605L, PCM5102A and WAV playback'}}],
-      used:['smartcane','growberry','aruco']},
-    {id:'sw',icon:'code',name:{th:'ซอฟต์แวร์และเว็บ',en:'Software & Web'},
-      blurb:{th:'เขียนระบบและหน้าเว็บที่ใช้งานง่าย รองรับภาษาไทยตั้งแต่ต้น',en:'Building systems and web pages that are easy to use and Thai-ready from the start.'},
-      items:[
-        {n:'Python & C++',d:{th:'อัลกอริทึมและเว็บตรวจโค้ด',en:'Algorithms and a web judge'}},
-        {n:'PHP & SQL',d:{th:'ระบบแนะแนวพร้อมฐานข้อมูล',en:'A guidance system with a database'}},
-        {n:'React & Three.js',d:{th:'เครื่องมือจำลองและออกแบบ 3 มิติ',en:'Simulation and 3D design tools'}},
-        {n:'HTML / CSS / JS',d:{th:'หน้าเว็บและ UI ภาษาไทย',en:'Web pages and Thai-language UI'}}],
-      used:['dreamway','kidwind','toi','aruco']},
-    {id:'game',icon:'pad',name:{th:'พัฒนาเกม',en:'Game Development'},
-      blurb:{th:'ตั้งแต่วางแผนการผลิตจนถึงสร้างฉากและระบบเล่น',en:'From production planning to building scenes and gameplay.'},
-      items:[
-        {n:'Unity & C#',d:{th:'เกมจำลองสถานการณ์ 3 มิติ',en:'3D simulation games'}},
-        {n:'Roblox Studio',d:{th:'สร้างฉากและระบบสำหรับเกม co-op',en:'Scenes and systems for a co-op game'}},
-        {n:'Production planning',d:{th:'แผนแบบเฟสและ Gantt chart',en:'Phased plans and Gantt charts'}},
-        {n:'Minecraft modding',d:{th:'ศึกษาการแก้ไข JAR และ Forge',en:'Exploring JAR editing and Forge'}}],
-      used:['rescuerush','parcelpanic']},
-    {id:'make',icon:'gear',name:{th:'วิศวกรรมและการสร้างชิ้นงาน',en:'Engineering & Making'},
-      blurb:{th:'เปลี่ยนการคำนวณให้เป็นชิ้นงานที่จับต้องและทดสอบได้',en:'Turning calculations into parts you can hold and test.'},
-      items:[
-        {n:'3D printing',d:{th:'พิมพ์ด้วย Creality K1C และสำรวจระบบหลายสี',en:'Printing on a Creality K1C and exploring multi-color setups'}},
-        {n:'Aerodynamics',d:{th:'เลือกแอร์ฟอยล์สำหรับเรย์โนลด์สต่ำ',en:'Airfoil choice at low Reynolds numbers'}},
-        {n:'Physics modelling',d:{th:'อุโมงค์ลมและสายพาน GT2',en:'Wind tunnel and GT2 belt drive'}},
-        {n:'Mechanical design',d:{th:'เฟือง และไม้เท้าพับเก็บได้',en:'Gears and a foldable cane'}}],
-      used:['kidwind','smartcane']},
-    {id:'comp',icon:'pen',name:{th:'การแข่งขันและการเขียน',en:'Competition & Writing'},
-      blurb:{th:'เขียนข้อเสนอที่ชัดเจน วางแผนงานได้จริง และฝึกโจทย์อย่างสม่ำเสมอ',en:'Writing clear proposals, planning realistic schedules and practicing problems steadily.'},
-      items:[
-        {n:{th:'งานเขียนเชิงวิชาการ',en:'Academic writing'},d:{th:'สมมติฐาน ที่มาและความสำคัญ แผนงาน',en:'Hypothesis, motivation and work plan'}},
-        {n:{th:'วางแผนโครงการ',en:'Project planning'},d:{th:'Gantt chart และ roadmap',en:'Gantt charts and roadmaps'}},
-        {n:{th:'ประเมินตามเกณฑ์',en:'Rubric review'},d:{th:'ปรับข้อเสนอตามเกณฑ์คะแนน',en:'Revising proposals against scoring criteria'}},
-        {n:{th:'โปรแกรมมิ่งแข่งขัน',en:'Competitive programming'},d:{th:'โจทย์แบบ TOI',en:'TOI-style problems'}}],
-      used:['growberry','rescuerush','toi']}
-  ];
-
-  function pById(id){for(var i=0;i<P.length;i++){if(P[i].id===id)return P[i];}return null;}
-  function val(v){return v?v:'<span class="todo">'+t(S.addInfo)+'</span>';}
-  function nm(x){return typeof x==='string'?x:t(x);}
-
-  /* ---------- Renderers ---------- */
-  function renderAbout(){
-    var th=lang==='th';
-    return ''+
-    '<div class="wrap">'+
-      '<div class="hero">'+
-        '<p class="eyebrow">'+(th?'เกี่ยวกับฉัน':'About me')+'</p>'+
-        '<h1>'+(th?'สร้างสิ่งที่ใช้งานได้จริง ตั้งแต่ฮาร์ดแวร์ถึงซอฟต์แวร์':'Building things that work, from hardware to software.')+'</h1>'+
-        '<p class="sub">'+(th?'นักเรียนที่ลงมือทำโปรเจกต์ IoT เกม และเว็บ เพื่อแก้ปัญหาจริง และกำลังก้าวสู่สายวิศวกรรมคอมพิวเตอร์':'A student building IoT, game and web projects to solve real problems, heading toward computer engineering.')+'</p>'+
-      '</div>'+
-      '<div class="bento">'+
-        '<div class="card span2"><h2>'+(th?'ฉันคือใคร':'Who I am')+'</h2>'+
-          '<p class="lead">'+(th?'ชอบเปลี่ยนไอเดียให้เป็นต้นแบบที่จับต้องได้ ตั้งแต่วงจรอิเล็กทรอนิกส์ เฟิร์มแวร์ ไปจนถึงชิ้นงานพิมพ์ 3 มิติและเว็บแอป และลงแข่งขันด้านวิทยาศาสตร์ วิศวกรรม และการเขียนโปรแกรมอย่างต่อเนื่อง':'I like turning ideas into working prototypes, from circuits and firmware to 3D-printed parts and web apps, and I keep entering science, engineering and programming competitions.')+'</p></div>'+
-        '<div class="card"><h2>'+(th?'ชื่อ':'Name')+'</h2>'+
-          '<p class="big-name" lang="th">กีรติกร ดลกวีศิลป์</p><p class="en-name" lang="en">Kiratikorn Donkaweesin</p><span class="nick">'+(th?'ชื่อเล่น: ':'Nickname: ')+'Cartoon</span></div>'+
-        '<div class="card"><h2>'+(th?'การศึกษา':'Education')+'</h2>'+
-          '<dl class="kv"><div><dt>'+(th?'สถานศึกษา':'School')+'</dt><dd>'+val(CONFIG.school)+'</dd></div>'+
-          '<div><dt>'+(th?'ปีที่จบการศึกษา':'Graduation year')+'</dt><dd>'+val(CONFIG.year)+'</dd></div></dl></div>'+
-        '<div class="card"><h2>'+(th?'มาจากไหน':'From')+'</h2>'+
-          '<dl class="kv"><div><dt>'+(th?'ภูมิลำเนา':'Hometown')+'</dt><dd>'+val(CONFIG.hometown)+'</dd></div></dl></div>'+
-        '<div class="card"><h2>'+(th?'ภาพรวม':'At a glance')+'</h2>'+
-          '<div class="stats"><div class="stat"><b>'+P.length+'</b><span>'+(th?'โปรเจกต์':'Projects')+'</span></div><div class="stat"><b>'+K.length+'</b><span>'+(th?'สายทักษะ':'Skill areas')+'</span></div></div></div>'+
-        '<div class="card goal span2"><h2>'+(th?'เป้าหมาย':'Goal')+'</h2>'+
-          '<p class="lead">'+(th?'วิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยเกษตรศาสตร์':'Computer Engineering, Kasetsart University')+'</p>'+
-          '<p class="note">'+(th?'อยากเรียนในสายที่เชื่อมฮาร์ดแวร์กับซอฟต์แวร์เข้าด้วยกัน':'Aiming for a field that joins hardware and software.')+'</p></div>'+
-        '<div class="card span2"><h2>'+(th?'สิ่งที่สนใจ':'Interests')+'</h2>'+
-          '<div class="chips">'+(th?['Embedded และ IoT','พัฒนาเกม','พิมพ์ 3 มิติ','เว็บแอป','โปรแกรมมิ่งแข่งขัน']:['Embedded & IoT','Game development','3D printing','Web apps','Competitive programming']).map(function(c){return '<span class="chip">'+c+'</span>';}).join('')+'</div></div>'+
-      '</div>'+
-    '</div>';
+/* ---------- ambient sky ---------- */
+const sky = document.getElementById('sky');
+if(!reduce){
+  for(let i=0;i<14;i++){
+    const b=document.createElement('div');b.className='bub';
+    const s=20+Math.random()*60;
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;--dx:${(Math.random()-.5)*120}px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;
+    sky.appendChild(b);
   }
+}
+const starChars=['✦','✧','★','✿','♡','+'];
+for(let i=0;i<18;i++){
+  const s=document.createElement('div');s.className='star';
+  s.textContent=starChars[i%starChars.length];
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;font-size:${12+Math.random()*16}px;animation-delay:${-Math.random()*2}s`;
+  sky.appendChild(s);
+}
 
-  function renderProjects(){
-    var th=lang==='th';
-    var cats=[['all',th?'ทั้งหมด':'All'],['hardware',th?'ฮาร์ดแวร์':'Hardware'],['software',th?'ซอฟต์แวร์':'Software'],['game',th?'เกม':'Games']];
-    var list=P.filter(function(p){return filter==='all'||p.cat===filter;});
-    return ''+
-    '<div class="wrap">'+
-      '<div class="hero"><p class="eyebrow">'+(th?'ผลงาน':'Projects')+'</p>'+
-        '<h1>'+(th?'ผลงานที่ลงมือสร้าง':'Things I’ve built.')+'</h1>'+
-        '<p class="sub">'+(th?'เลือกหมวดเพื่อกรอง แล้วแตะการ์ดเพื่อดูรายละเอียด':'Filter by type, then tap a card for the details.')+'</p></div>'+
-      '<div class="seg" role="group" aria-label="'+(th?'กรองผลงาน':'Filter projects')+'">'+
-        cats.map(function(c){return '<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(filter===c[0])+'">'+c[1]+'</button>';}).join('')+'</div>'+
-      '<div class="grid">'+
-        list.map(function(p){
-          var sub=t(p.sub);
-          return '<article class="tile" style="--g1:'+p.g[0]+';--g2:'+p.g[1]+'">'+
-            '<div class="tile-txt"><p class="tag">'+t(p.tag)+'</p><h3>'+t(p.name)+'</h3>'+(sub?'<p class="sub-name">'+sub+'</p>':'')+'<p class="sum">'+t(p.sum)+'</p></div>'+
-            '<div class="art">'+ico(p.icon,84)+'<span class="plus" aria-hidden="true">+</span></div>'+
-            '<button class="open" type="button" data-open="'+p.id+'" aria-label="'+t(S.open)+': '+t(p.name)+'"></button>'+
-          '</article>';
-        }).join('')+
-      '</div>'+
-    '</div>';
-  }
+/* ---------- sound (WebAudio blips) ---------- */
+let ac=null;
+function audio(){ if(!ac){ try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } if(ac&&ac.state==='suspended') ac.resume(); return ac; }
+function tone(freq,dur=.12,type='square',vol=.06,when=0,slide=0){
+  const a=audio(); if(!a) return;
+  const t=a.currentTime+when, o=a.createOscillator(), g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t);
+  if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02);
+}
+const sfx={
+  start(){[523,659,784,1047].forEach((f,i)=>tone(f,.15,'square',.05,i*.08))},
+  pop(){tone(300,.15,'sine',.12,0,900)},
+  boing(){tone(500,.25,'triangle',.1,0,140)},
+  sparkle(){[1319,1568,1760,2093,2637,2093,2637,3136].forEach((f,i)=>tone(f,.18,'sine',.05,i*.07))},
+  tada(){[523,659,784].forEach(f=>tone(f,.5,'triangle',.06));[1047].forEach(f=>tone(f,.6,'square',.04,.2))},
+  click(){tone(880,.05,'square',.05)},
+  buzz(){tone(90,.2,'sawtooth',.03)}
+};
 
-  function renderSkills(){
-    var th=lang==='th';
-    var k=K[skillIdx];
-    return ''+
-    '<div class="wrap">'+
-      '<div class="hero"><p class="eyebrow">'+(th?'ทักษะ':'Skills')+'</p>'+
-        '<h1>'+(th?'เครื่องมือที่ใช้จริงในงาน':'Tools I actually use.')+'</h1>'+
-        '<p class="sub">'+(th?'เลือกสายทักษะ แล้วดูว่าเคยใช้ในโปรเจกต์ไหนบ้าง':'Pick an area to see the skills and where they showed up.')+'</p></div>'+
-      '<div class="skills">'+
-        '<div class="tabs" role="tablist" aria-orientation="vertical" aria-label="'+(th?'สายทักษะ':'Skill areas')+'">'+
-          K.map(function(x,i){return '<button class="tab" type="button" role="tab" id="tab-'+x.id+'" data-skill="'+i+'" aria-selected="'+(i===skillIdx)+'" aria-controls="panel-k" tabindex="'+(i===skillIdx?0:-1)+'"><span class="ti">'+ico(x.icon,20)+'</span><span>'+t(x.name)+'</span></button>';}).join('')+
-        '</div>'+
-        '<div class="card panel-k" id="panel-k" role="tabpanel" aria-labelledby="tab-'+k.id+'">'+
-          '<h2>'+t(k.name)+'</h2><p class="blurb">'+t(k.blurb)+'</p>'+
-          '<div class="skill-grid">'+k.items.map(function(s){return '<div class="skill"><b>'+nm(s.n)+'</b><span>'+t(s.d)+'</span></div>';}).join('')+'</div>'+
-          '<div class="used"><h3>'+(th?'ใช้ในโปรเจกต์':'Used in')+'</h3><div class="chips">'+
-            k.used.map(function(id){var p=pById(id);return '<button class="chip" type="button" data-open="'+id+'">'+t(p.name)+'</button>';}).join('')+
-          '</div></div>'+
-        '</div>'+
-      '</div>'+
-    '</div>';
-  }
+/* ---------- vibration ---------- */
+const canVibrate = typeof navigator.vibrate==='function';
+function vib(p){ if(canVibrate){ try{navigator.vibrate(p)}catch(e){} } }
 
-  function renderSheet(p){
-    var sub=t(p.sub);
-    return ''+
-    '<div class="sheet-art" style="--g1:'+p.g[0]+';--g2:'+p.g[1]+'">'+ico(p.icon,92)+
-      '<button class="x" type="button" data-close aria-label="'+t(S.close)+'">'+ico('x',20)+'</button></div>'+
-    '<div class="sheet-body">'+
-      '<p class="tag">'+t(p.tag)+'</p>'+
-      '<h2 id="sheetTitle">'+t(p.name)+'</h2>'+(sub?'<p class="sub-name">'+sub+'</p>':'')+
-      '<p class="desc">'+t(p.desc)+'</p>'+
-      '<h3>'+t(S.hl)+'</h3><ul class="hl-list">'+p.hi[lang].map(function(h){return '<li>'+h+'</li>';}).join('')+'</ul>'+
-      '<h3>'+t(S.stack)+'</h3><div class="chips">'+p.stack.map(function(s){return '<span class="chip">'+s+'</span>';}).join('')+'</div>'+
-    '</div>';
+/* ---------- particles ---------- */
+const cv=document.getElementById('fx'), cx=cv.getContext('2d');
+let parts=[];
+function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const palette=['#ff8fcf','#9ee3ff','#c9b6ff','#fff5a8','#ffffff','#e0429f'];
+function burst(x,y,n=40,kind='mix',power=7){
+  if(reduce) n=Math.min(n,8);
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, v=power*(.4+Math.random());
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,
+      r:4+Math.random()*6,c:palette[(Math.random()*palette.length)|0],
+      k:kind==='mix'?['star','heart','dot'][(Math.random()*3)|0]:kind,rot:Math.random()*6});
   }
+}
+function drawStar(r){cx.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.35:r;const a=i*Math.PI/4;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fill()}
+function drawHeart(r){cx.beginPath();cx.moveTo(0,r*.3);cx.bezierCurveTo(r,-r*.6,r*.5,-r*1.2,0,-r*.5);cx.bezierCurveTo(-r*.5,-r*1.2,-r,-r*.6,0,r*.3);cx.fill()}
+(function loop(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.98;p.life-=.012;p.rot+=.1;
+    cx.save();cx.globalAlpha=Math.max(p.life,0);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;
+    cx.strokeStyle='#4a1f5c';cx.lineWidth=1.2;
+    if(p.k==='star')drawStar(p.r*1.3);else if(p.k==='heart')drawHeart(p.r*1.2);else{cx.beginPath();cx.arc(0,0,p.r*.6,0,7);cx.fill()}
+    cx.restore();
+  }
+  requestAnimationFrame(loop);
+})();
+/* sparkle trail on pointer move */
+let lastTrail=0;
+addEventListener('pointermove',e=>{
+  const now=performance.now(); if(reduce||now-lastTrail<40) return; lastTrail=now;
+  parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.5,vy:-1,life:.7,r:4+Math.random()*3,c:palette[(Math.random()*palette.length)|0],k:'star',rot:0});
+});
+function centerOf(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
 
-  /* ---------- State ---------- */
-  function paint(which){
-    if(!which||which==='about')$('#view-about').innerHTML=renderAbout();
-    if(!which||which==='projects')$('#view-projects').innerHTML=renderProjects();
-    if(!which||which==='skills')$('#view-skills').innerHTML=renderSkills();
-  }
-  function paintChrome(){
-    var names=['about','projects','skills'];
-    $('#menu').innerHTML=names.map(function(n){return '<button class="nav-btn" type="button" data-view="'+n+'"'+(view===n?' aria-current="page"':'')+'>'+t(S.nav[n])+'</button>';}).join('');
-    $('#lang').textContent=t(S.langBtn);
-    $('#lang').setAttribute('aria-label',lang==='th'?'Switch to English':'เปลี่ยนเป็นภาษาไทย');
-    $('#enterLabel').textContent=t(S.enter);
-    $('#foot1').textContent=t(S.foot);
-    document.documentElement.lang=lang;
-  }
-  function setView(v,animate){
-    view=v;
-    ['about','projects','skills'].forEach(function(n){
-      var el=$('#view-'+n);
-      el.hidden=(n!==v);
-      el.classList.remove('enter');
-    });
-    var cur=$('#view-'+v);
-    if(animate){void cur.offsetWidth;cur.classList.add('enter');}
-    paintChrome();
-    window.scrollTo(0,0);
-  }
-  function openSheet(id){
-    var p=pById(id);if(!p)return;
-    lastFocus=document.activeElement;
-    $('#sheetPanel').innerHTML=renderSheet(p);
-    $('#sheet').hidden=false;
-    document.documentElement.style.overflow='hidden';
-    $('#sheetPanel').scrollTop=0;
-    var x=$('#sheetPanel .x');if(x)x.focus();
-  }
-  function closeSheet(){
-    $('#sheet').hidden=true;
-    document.documentElement.style.overflow='';
-    if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus();
-  }
-  function enter(){
-    var g=$('#gate');
-    g.classList.add('leaving');
-    $('#app').removeAttribute('inert');
-    setView('about',true);
-    setTimeout(function(){g.hidden=true;g.style.display='none';},950);
-  }
+/* ---------- scenes ---------- */
+function show(html){stage.innerHTML=`<div class="scene">${html}</div>`;stage.scrollTop=0}
 
-  /* ---------- Events ---------- */
-  document.addEventListener('click',function(e){
-    var el=e.target.closest('[data-view],[data-cat],[data-skill],[data-open],[data-close],#lang,#enter');
-    if(!el)return;
-    if(el.id==='enter'){enter();return;}
-    if(el.id==='lang'){
-      lang=lang==='th'?'en':'th';
-      try{localStorage.setItem('kd-lang',lang);}catch(err){}
-      if(!$('#sheet').hidden)closeSheet();
-      paint();paintChrome();return;
+const taunts=['ไม่ให้กดหรอก~','จับไม่ได้หรอก ✦','เหนื่อยยัง?','อีกนิดเดียว…','อุ๊ย! พลังกำลังรวม…','✧ ✧ ✧'];
+const MAX_TRIES=6;
+
+function sceneQuestion(){
+  show(`
+    <div class="cd" aria-hidden="true"></div>
+    <p class="pixel">♡ message for you ♡</p>
+    <h1><span class="wob">ไม่เป็นไรนะ</span><br><span class="wob" style="animation-delay:.2s">น้ำชา</span> 💗</h1>
+    <p class="sub">เรามีของขวัญปลอบใจมาให้ด้วยนะ จะรับไหม?</p>
+    <div class="row" id="choiceRow">
+      <button class="btn pink yes" id="yesBtn">รับ ♡</button>
+      <button class="btn lilac" id="noBtn">ไม่รับ</button>
+    </div>
+    <p class="taunt" id="taunt" aria-live="polite"></p>
+  `);
+  const no=document.getElementById('noBtn'), yes=document.getElementById('yesBtn'), taunt=document.getElementById('taunt');
+  let tries=0, done=false;
+  yes.addEventListener('click',()=>{sfx.pop();vib(60);burst(...centerOf(yes),50);sceneGift()});
+
+  function flee(e){
+    if(done) return;
+    if(e) e.preventDefault();
+    tries++;
+    sfx.boing();vib([30,30,30]);
+    taunt.textContent=taunts[Math.min(tries-1,taunts.length-1)];
+    if(tries>=MAX_TRIES){transform();return}
+    const box=stage.getBoundingClientRect();
+    if(!no.classList.contains('loose')){
+      const r=no.getBoundingClientRect();
+      no.style.left=(r.left-box.left)+'px';no.style.top=(r.top-box.top+stage.scrollTop)+'px';
+      no.classList.add('loose');void no.offsetWidth;
     }
-    if(el.hasAttribute('data-close')){closeSheet();return;}
-    if(el.hasAttribute('data-open')){
-      var id=el.getAttribute('data-open');openSheet(id);return;
-    }
-    if(el.hasAttribute('data-view')){setView(el.getAttribute('data-view'),true);return;}
-    if(el.hasAttribute('data-cat')){
-      filter=el.getAttribute('data-cat');paint('projects');
-      var b=document.querySelector('[data-cat="'+filter+'"]');if(b)b.focus();return;
-    }
-    if(el.hasAttribute('data-skill')){
-      skillIdx=parseInt(el.getAttribute('data-skill'),10);paint('skills');
-      var tb=document.querySelector('[data-skill="'+skillIdx+'"]');if(tb)tb.focus();return;
+    const w=no.offsetWidth,h=no.offsetHeight;
+    const yr=yes.getBoundingClientRect();
+    let x,y,guard=0;
+    do{
+      x=8+Math.random()*(box.width-w-16);
+      y=8+Math.random()*(stage.clientHeight-h-16)+stage.scrollTop;
+      guard++;
+    }while(guard<20 && Math.abs((box.left+x+w/2)-(yr.left+yr.width/2))<w && Math.abs((box.top+y-stage.scrollTop+h/2)-(yr.top+yr.height/2))<h+10);
+    no.style.left=x+'px';no.style.top=y+'px';
+    no.style.transform=`rotate(${(Math.random()-.5)*30}deg)`;
+  }
+  /* desktop: it runs as soon as the pointer gets close; touch: it runs on tap */
+  no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee()});
+  no.addEventListener('pointerdown',flee);
+  no.addEventListener('click',e=>{e.preventDefault(); if(tries===0) flee()});
+  no.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){flee(e)}});
+
+  function transform(){
+    done=true;
+    const box=stage.getBoundingClientRect();
+    const [mx,my]=centerOf(no);
+    no.style.transition='transform .9s ease-in, opacity .9s';
+    no.style.transform='rotate(720deg) scale(.1)';no.style.opacity='0';
+    win.classList.add('shake');
+    sfx.sparkle();vib([80,40,80,40,80,40,300]);
+    let k=0; const iv=setInterval(()=>{burst(mx+(Math.random()-.5)*60,my+(Math.random()-.5)*60,14,'star',4);if(++k>8)clearInterval(iv)},90);
+    const m=document.createElement('div');m.className='morph';
+    m.style.left=(mx-box.left-15)+'px';m.style.top=(my-box.top+stage.scrollTop-15)+'px';
+    m.innerHTML='<div class="glow"></div>';stage.appendChild(m);
+    taunt.textContent='✦ แปลงร่าง! ✦';
+    setTimeout(()=>{
+      win.classList.remove('shake');m.remove();no.remove();
+      const row=document.getElementById('choiceRow');
+      const must=document.createElement('button');
+      must.className='must';must.textContent='มึงต้องรับค่ะ';
+      row.appendChild(must);
+      sfx.tada();vib(200);
+      burst(...centerOf(must),90,'mix',10);
+      taunt.textContent='กดรับได้ทั้งสองปุ่มเลยนะ ♡';
+      must.addEventListener('click',()=>{sfx.pop();vib(60);burst(...centerOf(must),60);sceneGift()});
+    },1100);
+  }
+}
+
+function sceneGift(){
+  show(`
+    <p class="pixel">★ gift.zip ★</p>
+    <h1>เย้! <span class="wob">ของขวัญมาแล้ว</span></h1>
+    <p class="sub">แตะกล่องเพื่อเปิด</p>
+    <button class="gift" id="gift" aria-label="เปิดของขวัญ" style="background:none;border:0;padding:0">
+      <span class="box"></span><span class="rib"></span><span class="lid"></span><span class="bow">🎀</span>
+    </button>
+  `);
+  const g=document.getElementById('gift');
+  g.addEventListener('click',()=>{
+    if(g.classList.contains('open')) return;
+    g.classList.add('open');sfx.tada();vib([100,50,100,50,250]);
+    const [x,y]=centerOf(g);burst(x,y-30,120,'mix',11);
+    setTimeout(sceneToy,900);
+  },{once:false});
+}
+
+const roseSVG=`<svg class="rose" viewBox="0 0 120 120" aria-hidden="true">
+  <path d="M60 70 C58 88 62 100 58 116" stroke="#4a1f5c" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M60 70 C58 88 62 100 58 116" stroke="#5fd39a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M60 95 C40 82 30 92 28 100 C42 104 52 102 60 95Z" fill="#7ee0ad" stroke="#4a1f5c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 90 C78 76 92 84 94 92 C80 98 68 97 60 90Z" fill="#7ee0ad" stroke="#4a1f5c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 74 C34 74 26 54 30 36 C40 44 46 40 50 30 C56 40 64 40 70 30 C74 40 80 44 90 36 C94 54 86 74 60 74Z" fill="#ff8fcf" stroke="#4a1f5c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 60 C46 60 42 48 46 38 C52 44 56 42 60 34 C64 42 68 44 74 38 C78 48 74 60 60 60Z" fill="#e0429f" stroke="#4a1f5c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M52 46 C56 52 64 52 68 46" stroke="#4a1f5c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="40" cy="48" rx="4" ry="7" fill="#fff" opacity=".7" transform="rotate(-20 40 48)"/>
+</svg>`;
+
+let buzzTimer=null;
+function sceneToy(){
+  show(`
+    <p class="pixel">✿ unlocked: special toy ✿</p>
+    <div class="toy" id="toy">
+      ${roseSVG}
+      <div class="toy-name">โรสทอยซ่า</div>
+      <button class="switch" id="sw" role="switch" aria-checked="false" aria-label="เปิดปิดโรสทอยซ่า">
+        <span class="lbl on">ON</span><span class="lbl off">OFF</span>
+        <span class="knob">🌹</span>
+      </button>
+      <div class="meter" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i style="animation-delay:${i*.05}s"></i>`).join('')}</div>
+      <p class="status" id="status" aria-live="polite">สถานะ: ปิดอยู่</p>
+    </div>
+    <div class="player" id="player">
+      <div class="deck">
+        <div class="disc" id="disc"></div>
+        <button class="playbtn" id="playBtn" aria-label="เล่นเพลง">▶</button>
+        <div class="arm" aria-hidden="true"></div>
+      </div>
+      <div class="pinfo">
+        <span class="pixel">♪ track 01 · cd-rom</span>
+        <span class="ptitle">เพลงพิเศษ<br>สำหรับน้ำชา</span>
+        <div class="bar" id="bar" aria-hidden="true"><i id="barFill"></i></div>
+        <div class="ptime"><span id="tCur">0:00</span><span id="tDur">2:07</span></div>
+        <span class="combo" id="combo"></span>
+      </div>
+    </div>
+    <p class="note" id="note"></p>
+  `);
+  setupPlayer();
+  const sw=document.getElementById('sw'), toy=document.getElementById('toy'), st=document.getElementById('status'), note=document.getElementById('note');
+  if(!canVibrate) note.textContent='เครื่องนี้ไม่รองรับการสั่นผ่านเว็บ (iPhone ยังไม่รองรับ) แต่ดอกกุหลาบยังสั่นให้ดูได้นะ ♡';
+  sw.addEventListener('click',()=>{
+    const on=sw.getAttribute('aria-checked')!=='true';
+    sw.setAttribute('aria-checked',String(on));
+    toy.classList.toggle('on',on);
+    sfx.click();
+    if(on){
+      st.textContent='สถานะ: กำลังสั่น ~ ~ ~';
+      burst(...centerOf(sw),30,'heart',6);
+      const pattern=[600,120,600,120,600,120];
+      vib(pattern);
+      buzzTimer=setInterval(()=>{if(beatMode())return;vib(pattern);sfx.buzz();if(!reduce)burst(...centerOf(toy.querySelector('.rose')),3,'heart',3)},2100);
+    }else{
+      st.textContent='สถานะ: ปิดอยู่';
+      clearInterval(buzzTimer);buzzTimer=null;vib(0);
     }
   });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&!$('#sheet').hidden){closeSheet();return;}
-    var tab=e.target.closest&&e.target.closest('[role="tab"]');
-    if(tab&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='ArrowRight'||e.key==='ArrowLeft')){
-      e.preventDefault();
-      var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:-1;
-      skillIdx=(skillIdx+d+K.length)%K.length;paint('skills');
-      var tb=document.querySelector('[data-skill="'+skillIdx+'"]');if(tb)tb.focus();
+}
+/* ---------- CD player + beat-synced buzzing ---------- */
+const song=new Audio('song.mp3');song.preload='auto';song.loop=true;
+let analyser=null,freq=null,beatAvg=0,lastBeat=0,beatLoopOn=false;
+function toyOn(){const t=document.getElementById('toy');return !!(t&&t.classList.contains('on'))}
+function beatMode(){return !song.paused&&!!analyser}
+function fmt(s){s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')}
+function updateCombo(){const c=document.getElementById('combo');if(!c)return;
+  c.textContent=!song.paused&&toyOn()?'✦ combo! สั่นตามจังหวะเพลง ✦':(!song.paused?'เปิดโรสทอยซ่าด้วยสิ จะสั่นตามเพลง':'')}
+function setupAnalyser(){
+  if(analyser)return; const a=audio(); if(!a)return;
+  try{const src=a.createMediaElementSource(song);analyser=a.createAnalyser();analyser.fftSize=512;analyser.smoothingTimeConstant=.6;
+    src.connect(analyser);analyser.connect(a.destination);freq=new Uint8Array(analyser.frequencyBinCount)}catch(e){analyser=null}
+}
+function beatLoop(){
+  if(song.paused){beatLoopOn=false;return}
+  beatLoopOn=true;
+  if(analyser){
+    analyser.getByteFrequencyData(freq);
+    let e=0;for(let i=1;i<8;i++)e+=freq[i];e/=7;
+    beatAvg=beatAvg*.94+e*.06;
+    const now=performance.now();
+    if(e>beatAvg*1.18&&e>120&&now-lastBeat>220){
+      lastBeat=now;
+      const d=document.getElementById('disc');if(d){d.classList.add('beat');setTimeout(()=>d.classList.remove('beat'),120)}
+      if(toyOn()){vib(Math.min(200,60+(e-beatAvg)*2));const r=document.querySelector('.rose');if(r&&!reduce)burst(...centerOf(r),4,'heart',4)}
     }
-  });
-
-  /* ---------- Boot ---------- */
-  var h=(location.hash||'').replace('#','');
-  var startView=(h==='projects'||h==='skills'||h==='about')?h:null;
-  paint();paintChrome();
-  if(startView){
-    var g=$('#gate');g.hidden=true;g.style.display='none';
-    $('#app').removeAttribute('inert');
-    setView(startView,false);
-  }else{
-    setTimeout(function(){var b=$('#enter');if(b&&!$('#gate').hidden)b.focus({preventScroll:true});},2400);
   }
+  const f=document.getElementById('barFill'),tc=document.getElementById('tCur');
+  if(f&&song.duration)f.style.width=(song.currentTime/song.duration*100)+'%';
+  if(tc)tc.textContent=fmt(song.currentTime);
+  requestAnimationFrame(beatLoop);
+}
+function setupPlayer(){
+  const btn=document.getElementById('playBtn'),pl=document.getElementById('player'),bar=document.getElementById('bar');
+  const sync=()=>{const on=!song.paused;pl.classList.toggle('playing',on);btn.textContent=on?'❚❚':'▶';btn.setAttribute('aria-label',on?'หยุดเพลง':'เล่นเพลง');updateCombo()};
+  if(song.duration)document.getElementById('tDur').textContent=fmt(song.duration);
+  song.onloadedmetadata=()=>{const d=document.getElementById('tDur');if(d)d.textContent=fmt(song.duration)};
+  btn.addEventListener('click',()=>{
+    setupAnalyser();
+    if(song.paused){song.play().then(()=>{sfx.pop();burst(...centerOf(btn),40,'mix',7);vib(80);sync();if(!beatLoopOn)beatLoop()}).catch(()=>{document.getElementById('combo').textContent='เปิดเพลงไม่ได้ ลองแตะอีกครั้งนะ'})}
+    else{song.pause();sfx.click();sync();if(toyOn())vib(0)}
+  });
+  bar.addEventListener('click',e=>{if(!song.duration)return;const r=bar.getBoundingClientRect();song.currentTime=(e.clientX-r.left)/r.width*song.duration});
+  document.getElementById('sw').addEventListener('click',updateCombo);
+  sync();
+}
+
+/* stop buzzing if the page is hidden */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&buzzTimer){clearInterval(buzzTimer);buzzTimer=null;vib(0);const sw=document.getElementById('sw');if(sw){sw.setAttribute('aria-checked','false');document.getElementById('toy').classList.remove('on');document.getElementById('status').textContent='สถานะ: ปิดอยู่'}}});
+
+/* ---------- start ---------- */
+show(`<div class="cd" aria-hidden="true"></div><p class="pixel">loading love…</p>`);
+document.getElementById('startBtn').addEventListener('click',e=>{
+  audio();sfx.start();vib([100,60,100]);
+  burst(...centerOf(e.currentTarget),60);
+  const ov=document.getElementById('intro');
+  ov.style.transition='opacity .4s';ov.style.opacity='0';
+  setTimeout(()=>{ov.hidden=true;sceneQuestion()},350);
+});
 })();
 </script>
 
